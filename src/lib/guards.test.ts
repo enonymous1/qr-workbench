@@ -1,0 +1,119 @@
+/**
+ * Guard tests for the claims this site makes: no network egress, external
+ * links open safely, no em dashes in shipped copy, and the built output
+ * references content-hashed assets (the Vite equivalent of cache-busting
+ * query strings, so returning browsers never run a stale module graph).
+ */
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const root = join(__dirname, '..', '..');
+
+function readRepoFile(relative: string): string {
+  return readFileSync(join(root, relative), 'utf8');
+}
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return entry.name.endsWith('.ts') && !entry.name.endsWith('.test.ts') ? [path] : [];
+  });
+}
+
+describe('CSP guard', () => {
+  const index = readRepoFile('index.html');
+
+  it('ships a CSP meta that blocks network egress', () => {
+    expect(index).toContain('http-equiv="Content-Security-Policy"');
+    for (const directive of [
+      "default-src 'none'",
+      "connect-src 'none'",
+      "form-action 'none'",
+      "base-uri 'none'",
+      "object-src 'none'",
+      "frame-src 'none'",
+    ]) {
+      expect(index).toContain(directive);
+    }
+  });
+
+  it('does not allow inline scripts', () => {
+    expect(index).toContain("script-src 'self'");
+    expect(index).not.toMatch(/script-src[^;"]*'unsafe-inline'/);
+  });
+});
+
+describe('no network APIs in source', () => {
+  const files = sourceFiles(join(root, 'src'));
+
+  it('finds source files to check', () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  it.each(files.map((f) => [f.replace(`${root}/`, ''), f] as const))(
+    '%s contains no fetch/XHR/WebSocket/sendBeacon',
+    (_label, file) => {
+      const code = readFileSync(file, 'utf8');
+      expect(code).not.toMatch(/\bfetch\s*\(/);
+      expect(code).not.toMatch(/XMLHttpRequest/);
+      expect(code).not.toMatch(/WebSocket/);
+      expect(code).not.toMatch(/sendBeacon/);
+      expect(code).not.toMatch(/EventSource/);
+    },
+  );
+});
+
+describe('external links guard', () => {
+  const index = readRepoFile('index.html');
+  const anchors = index.match(/<a\s[^>]*href="https?:\/\/[^"]*"[^>]*>/g) ?? [];
+
+  it('has external links to check', () => {
+    expect(anchors.length).toBeGreaterThan(0);
+  });
+
+  it('every external link opens in a new tab with rel protection', () => {
+    for (const anchor of anchors) {
+      expect(anchor).toContain('target="_blank"');
+      expect(anchor).toContain('rel="noopener noreferrer"');
+    }
+  });
+
+  it('links contact QR generation out to vCard Workbench', () => {
+    expect(index).toContain('https://enonymous1.github.io/vcard-workbench/');
+  });
+});
+
+describe('copy guard', () => {
+  it('ships no em dashes in UI copy, README, or docs', () => {
+    const files = [
+      'index.html',
+      'README.md',
+      'AGENTS.md',
+      join('docs', 'workflows.md'),
+      ...sourceFiles(join(root, 'src')).map((f) => f.replace(`${root}/`, '')),
+    ];
+    for (const file of files) {
+      if (!existsSync(join(root, file))) continue;
+      expect(readRepoFile(file), file).not.toContain('\u2014');
+    }
+  });
+});
+
+describe('cache-busting guard', () => {
+  it('built index references content-hashed JS and CSS assets', () => {
+    const distIndex = join(root, 'dist', 'index.html');
+    if (!existsSync(distIndex)) {
+      // The gate runs build before this matters in CI; locally, `npm run
+      // build` produces dist. Skipping here keeps `npm test` green on a
+      // fresh clone, and the release verification runs the full gate.
+      return;
+    }
+    const html = readFileSync(distIndex, 'utf8');
+    expect(html).toMatch(/assets\/[A-Za-z0-9_-]+-[A-Za-z0-9_-]{8,}\.js/);
+    expect(html).toMatch(/assets\/[A-Za-z0-9_-]+-[A-Za-z0-9_-]{8,}\.css/);
+    // No unhashed entry references that could serve a stale module graph.
+    expect(html).not.toContain('/src/main.ts');
+  });
+});

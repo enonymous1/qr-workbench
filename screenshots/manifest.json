@@ -1,0 +1,103 @@
+{
+  "generated": "2026-12-18T16:06:44.564Z",
+  "note": "Mobile shots are Playwright device emulation (Pixel 7 descriptor), not a real device. Same seeded fictional data across all shots.",
+  "externalRequests": [],
+  "shots": [
+    {
+      "file": "screenshots/desktop-light.png",
+      "view": "tool",
+      "device": "Desktop Chrome",
+      "emulation": false,
+      "theme": "light",
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36"
+    },
+    {
+      "file": "screenshots/desktop-dark.png",
+      "view": "tool",
+      "device": "Desktop Chrome",
+      "emulation": false,
+      "theme": "dark",
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36"
+    },
+    {
+      "file": "screenshots/mobile-light.png",
+      "view": "tool",
+      "device": "Pixel 7",
+      "emulation": true,
+      "theme": "light",
+      "fullPage": true,
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "deviceScaleFactor": 2.625,
+      "isMobile": true,
+      "hasTouch": true,
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36"
+    },
+    {
+      "file": "screenshots/mobile-dark.png",
+      "view": "tool",
+      "device": "Pixel 7",
+      "emulation": true,
+      "theme": "dark",
+      "fullPage": true,
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "deviceScaleFactor": 2.625,
+      "isMobile": true,
+      "hasTouch": true,
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36"
+    },
+    {
+      "file": "screenshots/wifi-desktop-light.png",
+      "view": "wifi form",
+      "device": "Desktop Chrome",
+      "emulation": false,
+      "theme": "light",
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36"
+    },
+    {
+      "file": "screenshots/contrast-desktop-dark.png",
+      "view": "contrast guard",
+      "device": "Desktop Chrome",
+      "emulation": false,
+      "theme": "dark",
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36"
+    }
+  ]
+}

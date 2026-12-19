@@ -21,9 +21,9 @@
     />
     <meta
       name="description"
-      content="QR Workbench: a client-side QR code generator with exact payload preview and local decode verification. No uploads, no tracking, no expiring codes."
+      content="QR Workbench: a client-side QR code generator and inspector with exact payload preview and local decode verification. No uploads, no tracking, no expiring codes."
     />
-    <title>QR Workbench: Client-Side QR Code Generator</title>
+    <title>QR Workbench: Client-Side QR Code Generator and Inspector</title>
   </head>
   <body>
     <div id="app" class="flex min-h-screen flex-col">
@@ -33,7 +33,7 @@
             <span class="logo-mark" aria-hidden="true"><i data-lucide="qr-code" class="h-5 w-5"></i></span>
             <div class="leading-tight">
               <h1 class="text-base font-bold tracking-tight">QR Workbench</h1>
-              <p class="tagline">Generator · Payload preview · Local verify</p>
+              <p class="tagline">Generator · Inspect · Background</p>
             </div>
           </div>
           <div class="ml-auto flex items-center gap-2">
@@ -89,6 +89,9 @@
         <div class="view-tabs" role="tablist" aria-label="Site sections">
           <button type="button" role="tab" id="tab-generator" class="view-tab" data-view-tab="generator" aria-selected="true" aria-controls="view-generator">
             <i data-lucide="qr-code" class="h-4 w-4" aria-hidden="true"></i>Generator
+          </button>
+          <button type="button" role="tab" id="tab-inspect" class="view-tab" data-view-tab="inspect" aria-selected="false" aria-controls="view-inspect">
+            <i data-lucide="scan-search" class="h-4 w-4" aria-hidden="true"></i>Inspect
           </button>
           <button type="button" role="tab" id="tab-background" class="view-tab" data-view-tab="background" aria-selected="false" aria-controls="view-background">
             <i data-lucide="book-open" class="h-4 w-4" aria-hidden="true"></i>Background
@@ -330,6 +333,79 @@
         </section>
         </div>
         </div>
+        <section id="view-inspect" role="tabpanel" aria-labelledby="tab-inspect" hidden>
+          <h2 id="inspect-heading" class="inspect-heading" tabindex="-1">Inspect a QR code before you act on it</h2>
+          <p class="intro">
+            Drop in a photo or screenshot of a QR code and this tab decodes it locally, explains
+            what it does, how it is built, and what warning signs it carries. The image never
+            leaves your browser: the same Content Security Policy that protects the generator
+            blocks every network request here too. Decoded links are shown defanged and are
+            never clickable, so checking a suspicious code cannot accidentally open it.
+          </p>
+
+          <div id="inspect-drop" class="inspect-drop">
+            <i data-lucide="image-up" class="h-8 w-8" aria-hidden="true"></i>
+            <p class="inspect-drop-title">Drop a QR code image here</p>
+            <p class="inspect-drop-hint">
+              Or paste one from your clipboard (Ctrl+V or Cmd+V), or pick a file.
+              PNG, JPEG, WebP, GIF, and BMP work; HEIC photos may not decode in every browser.
+            </p>
+            <div class="inspect-actions">
+              <button id="inspect-choose" type="button" class="primary-btn">
+                <i data-lucide="folder-open" class="h-4 w-4" aria-hidden="true"></i>Choose image
+              </button>
+              <button id="inspect-sample-link" type="button" class="secondary-btn">
+                Try a sample: shortened link
+              </button>
+              <button id="inspect-sample-wifi" type="button" class="secondary-btn">
+                Try a sample: open WiFi
+              </button>
+            </div>
+            <input id="inspect-file" type="file" accept="image/*,.heic,.heif" hidden />
+          </div>
+
+          <p id="inspect-status" class="inspect-status" role="status" hidden></p>
+
+          <div id="inspect-report" hidden>
+            <div class="inspect-report-grid">
+              <section class="panel inspect-image-panel" aria-label="Inspected image">
+                <img id="inspect-image" alt="The QR code image you provided" />
+                <p id="inspect-image-meta" class="field-hint"></p>
+              </section>
+              <div class="inspect-sections">
+                <section class="panel inspect-section" aria-labelledby="inspect-uses-heading">
+                  <h3 id="inspect-uses-heading">What it does</h3>
+                  <p id="inspect-kind" class="inspect-kind"></p>
+                  <p id="inspect-summary" class="inspect-summary"></p>
+                  <dl id="inspect-fields" class="inspect-fields"></dl>
+                  <p id="inspect-contact-link" hidden>
+                    <a href="https://enonymous1.github.io/vcard-workbench/" target="_blank" rel="noopener noreferrer">Build or edit contact codes in vCard Workbench (opens in a new tab)</a>
+                  </p>
+                </section>
+                <section class="panel inspect-section" aria-labelledby="inspect-build-heading">
+                  <h3 id="inspect-build-heading">How it is built</h3>
+                  <dl id="inspect-build-fields" class="inspect-fields"></dl>
+                </section>
+                <section class="panel inspect-section" aria-labelledby="inspect-trust-heading">
+                  <h3 id="inspect-trust-heading">Should you trust it?</h3>
+                  <p id="inspect-risk-headline" class="inspect-risk-headline" role="status"></p>
+                  <ul id="inspect-findings" class="inspect-findings"></ul>
+                  <p id="inspect-disclaimer" class="inspect-disclaimer"></p>
+                </section>
+                <section class="panel inspect-section" aria-labelledby="inspect-raw-heading">
+                  <div class="payload-head">
+                    <h3 id="inspect-raw-heading">Exact payload decoded</h3>
+                    <button id="inspect-copy" type="button" class="small-btn">
+                      <i data-lucide="copy" class="h-3.5 w-3.5" aria-hidden="true"></i><span>Copy</span>
+                    </button>
+                  </div>
+                  <code id="inspect-raw" class="payload-text"></code>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="view-background" role="tabpanel" aria-labelledby="tab-background" hidden>
           <article class="background-article">
             <h2 id="background-heading" tabindex="-1">QR codes: history, how they work, and where they are used</h2>
@@ -521,6 +597,7 @@
             </p>
             <ul>
               <li>Inspect physical codes for raised edges or a sticker over print before scanning.</li>
+              <li>Unsure about a code? Photograph it and run it through the <a href="#inspect">Inspect tab</a> here: it decodes the payload locally and flags warning signs without opening the link.</li>
               <li>Use the phone's built-in camera and read the URL preview; check for misspellings and switched letters.</li>
               <li>Do not log in or pay through an unexpected code. Open the official app or type the address yourself.</li>
               <li>Skip third-party scanner apps; the native camera already does this job.</li>
@@ -586,8 +663,9 @@
 
       <footer class="site-footer">
         <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-4">
-          <span>QR Workbench v0.1.1 · MIT licensed · No data leaves your browser</span>
+          <span>QR Workbench v0.2.0 · MIT licensed · No data leaves your browser</span>
           <span class="ml-auto flex flex-wrap gap-x-4">
+            <a href="#inspect">Inspect</a>
             <a href="#background">Background</a>
             <a href="https://enonymous1.github.io/vcard-workbench/" target="_blank" rel="noopener noreferrer">vCard Workbench</a>
             <a href="https://github.com/enonymous1/qr-workbench" target="_blank" rel="noopener noreferrer">Source on GitHub</a>

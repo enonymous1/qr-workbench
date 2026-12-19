@@ -1,6 +1,6 @@
 # AGENTS.md
 
-QR Workbench is a static GitHub Pages QR code generator (Vite + TypeScript
+QR Workbench is a static GitHub Pages QR code generator and inspector (Vite + TypeScript
 strict + Tailwind v4, vanilla ES modules) whose defining claim is that it
 is 100% client-side: payloads, including WiFi passwords, never leave the
 browser tab.
@@ -30,6 +30,10 @@ Always:
 - Enforce the quiet zone minimum of 4 modules and the contrast guard
   (block below 3.0:1 and inverted light-on-dark) in code, not just copy.
 - Seed/demo values stay fictional (example.com, 555 numbers).
+- Inspect never renders a decoded URL as a clickable link and never
+  certifies a code as safe or legitimate; risk copy stays in
+  "no obvious warning signs" language, and metadata values are only
+  shown when actually obtained (ECC level is not readable via jsQR).
 - Background tab claims stay source-checked: dated figures carry their
   date, new claims need a primary source in the Sources list, and anything
   unsourceable gets dropped rather than published.

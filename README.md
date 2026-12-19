@@ -1,10 +1,12 @@
 # QR Workbench
 
-A client-side **QR code generator with exact payload preview and local
-decode verification**, built for GitHub Pages. Make URL, WiFi, email, SMS,
-phone, and location codes that never expire, see the literal text encoded
-in the code before you download it, and get proof the rendered code scans
-back to that exact payload.
+A client-side **QR code generator and inspector with exact payload
+preview and local decode verification**, built for GitHub Pages. Make URL,
+WiFi, email, SMS, phone, and location codes that never expire, see the
+literal text encoded in the code before you download it, and get proof the
+rendered code scans back to that exact payload. Or drop in an image of a
+code someone handed you and inspect what it does and what warning signs it
+carries, without opening anything.
 
 ![100% client-side](https://img.shields.io/badge/client--side-100%25-F59E0B)
 ![No tracking](https://img.shields.io/badge/tracking-none-15803D)
@@ -31,9 +33,9 @@ touch, and user agent per shot.
 | --- | --- |
 | ![WiFi form](screenshots/wifi-desktop-light.png) | ![Contrast warning](screenshots/contrast-desktop-dark.png) |
 
-| Background reference tab |
-| --- |
-| ![Background tab](screenshots/background-desktop-light.png) |
+| Background reference tab | Inspect tab report (sample) |
+| --- | --- |
+| ![Background tab](screenshots/background-desktop-light.png) | ![Inspect tab](screenshots/inspect-desktop-light.png) |
 
 ## Features
 
@@ -61,6 +63,17 @@ touch, and user agent per shot.
 - **Light/Dark/Auto theme** following the OS by default, one amber
   palette, themed scrollbars. The QR preview always renders on its chosen
   background so it stays scannable in either theme.
+- **Inspect tab** (`#inspect`): drop, paste, or pick an image of a QR code
+  and get a local report: what it does (payload classified and parsed into
+  plain fields, including WiFi, contact, calendar, and EMVCo-style payment
+  payloads), how it is built (payload size, QR version, grid, quiet zone
+  and contrast estimates), and whether to trust it (shortener/redirector
+  hosts, punycode, IP hosts, embedded credentials, plain http, odd ports,
+  brand impersonation patterns, open or WEP WiFi, premium-rate number
+  patterns, payment checksum). Decoded links are defanged and never
+  clickable, there is no open-anyway button, and the report states plainly
+  that a QR code cannot be certified legitimate. Fictional samples show
+  the report without a file. The image never leaves the tab.
 - **Background tab** (`#background`): a condensed, source-checked reference
   on QR history, how the symbology works, static vs dynamic codes, global
   usage (payments, GS1 Sunrise 2027, EU battery passport), quishing
@@ -91,7 +104,7 @@ so proofread the payload preview before printing.
 ```bash
 npm ci
 npm run dev          # local dev server (CSP blocks HMR; refresh manually)
-npm test             # vitest unit tests (payloads, capacity, contrast, guards)
+npm test             # vitest unit tests (payloads, inspect, capacity, contrast, guards)
 npm run typecheck    # tsc --noEmit
 npm run build        # typecheck + production static build into dist/
 npm run preview      # serve the production build locally
@@ -118,12 +131,13 @@ browsers; a guard test asserts the built page references hashed assets.
 ## Project structure
 
 ```
-index.html                  # page shell, CSP meta, forms, preview, Background tab
+index.html                  # page shell, CSP meta, forms, preview, Inspect, Background
 src/
-  main.ts                   # UI wiring, theme, rendering, verify, downloads
+  main.ts                   # UI wiring, theme, rendering, verify, inspect, downloads
   style.css                 # Tailwind v4 + amber/stone theme tokens
   lib/
     payloads.ts             # pure payload builders (WiFi escaping lives here)
+    inspect.ts              # pure payload parsers, risk rules, defanging
     capacity.ts             # byte capacities per error-correction level
     contrast.ts             # WCAG contrast math and the download guard
     *.test.ts               # unit tests, including CSP/copy/link guards
@@ -137,7 +151,8 @@ docs/workflows.md           # every workflow/action, vendor, link, usage
 
 - Vite 7 + TypeScript 5 (strict) + Tailwind CSS v4, vanilla ES modules,
   no framework.
-- `qrcode` for generation and `jsqr` for local decode verification,
+- `qrcode` for generation and `jsqr` for local decode verification and
+  inspection,
   `lucide` for icons, all bundled with no CDN.
 - `vitest` for unit tests, `playwright-core` for screenshot capture.
 
@@ -151,5 +166,10 @@ docs/workflows.md           # every workflow/action, vendor, link, usage
   shortening the payload or lowering error correction.
 - WiFi QR codes contain the password in plain text by design. Anyone who
   scans the code can read it; only share networks you mean to share.
+- Inspect reads standard square QR codes from images (no camera scanning
+  yet, and no Micro QR or other specialty formats). HEIC photos depend on
+  browser support. The error-correction level is not readable from an
+  image with the bundled decoder, so the report says so instead of
+  guessing; quiet zone and contrast figures are labelled estimates.
 - No calendar-event type yet, and no batch generation. Contact codes are
   intentionally handled by vCard Workbench instead of duplicated here.

@@ -210,6 +210,25 @@ await capture({
   },
 });
 
+await capture({
+  file: 'inspect-desktop-light.png',
+  view: 'inspect tab report',
+  deviceName: 'Desktop Chrome',
+  theme: 'light',
+  act: async (page) => {
+    await page.click('[data-view-tab="inspect"]');
+    await page.click('#inspect-sample-link');
+    await page.waitForFunction(
+      () =>
+        !document.getElementById('inspect-report')?.hidden &&
+        document.getElementById('inspect-kind')?.textContent?.includes('Web link') &&
+        document.getElementById('inspect-risk-headline')?.textContent?.includes('Warning'),
+      null,
+      { timeout: 10000 },
+    );
+  },
+});
+
 await browser.close();
 server.close();
 

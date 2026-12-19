@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T04:38:01.235Z",
+  "generated": "2026-12-19T08:48:17.981Z",
   "note": "Mobile shots are Playwright device emulation (Pixel 7 descriptor), not a real device. Same seeded fictional data across all shots.",
   "externalRequests": [],
   "shots": [
@@ -102,6 +102,22 @@
     {
       "file": "screenshots/background-desktop-light.png",
       "view": "background tab",
+      "device": "Desktop Chrome",
+      "emulation": false,
+      "theme": "light",
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36"
+    },
+    {
+      "file": "screenshots/inspect-desktop-light.png",
+      "view": "inspect tab report",
       "device": "Desktop Chrome",
       "emulation": false,
       "theme": "light",

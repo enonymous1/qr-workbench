@@ -152,3 +152,42 @@ describe('background view guard', () => {
     expect(readRepoFile('CHANGELOG.md')).toContain(`## ${pkg.version}`);
   });
 });
+
+describe('inspect view guard', () => {
+  const index = readRepoFile('index.html');
+  const main = readRepoFile(join('src', 'main.ts'));
+
+  it('ships the Inspect tab with hash routing and all three inputs', () => {
+    expect(index).toContain('data-view-tab="inspect"');
+    expect(index).toContain('id="view-inspect"');
+    expect(main).toContain("'#inspect'");
+    expect(main).toContain("addEventListener('paste'");
+    expect(main).toContain("addEventListener('drop'");
+    expect(index).toContain('id="inspect-file"');
+  });
+
+  it('never renders a decoded URL as a clickable link', () => {
+    // The report is built with textContent; the only anchors in the
+    // Inspect markup are the static vCard Workbench cross-link.
+    const inspectMarkup = index.match(/id="view-inspect"[\s\S]*?id="view-background"/)?.[0] ?? '';
+    const anchors = inspectMarkup.match(/<a\s[^>]*>/g) ?? [];
+    expect(anchors).toHaveLength(1);
+    expect(anchors[0]).toContain('vcard-workbench');
+    expect(anchors[0]).toContain('target="_blank"');
+    // No "open anyway" affordance in v0.2.0.
+    expect(main.toLowerCase()).not.toContain('open anyway');
+    expect(index.toLowerCase()).not.toContain('open anyway');
+  });
+
+  it('keeps the trust disclaimer and defanging in the shipped code', () => {
+    expect(main).toContain('TRUST_DISCLAIMER');
+    const inspectLib = readRepoFile(join('src', 'lib', 'inspect.ts'));
+    expect(inspectLib).toContain('defangUrl');
+    expect(inspectLib).toContain('no signature and no sender');
+    expect(inspectLib.toLowerCase()).not.toContain('this code is safe');
+  });
+
+  it('background quishing section links to the Inspect tab', () => {
+    expect(index).toContain('<a href="#inspect">Inspect tab</a>');
+  });
+});

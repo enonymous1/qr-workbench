@@ -800,3 +800,203 @@ textarea.field {
 .source-list li {
   margin-top: 0.4375rem;
 }
+
+/* Inspect view: drop zone and report. */
+.inspect-heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+.inspect-heading:focus {
+  outline: none;
+}
+.inspect-drop {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 2rem 1.25rem;
+  border: 2px dashed var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  text-align: center;
+  color: var(--muted);
+}
+.inspect-drop.dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.inspect-drop-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.inspect-drop-hint {
+  max-width: 34rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.inspect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+.inspect-status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.inspect-report-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+@media (max-width: 860px) {
+  .inspect-report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.inspect-image-panel {
+  position: sticky;
+  top: 5rem;
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .inspect-image-panel {
+    position: static;
+  }
+}
+#inspect-image {
+  max-width: 100%;
+  max-height: 22rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+.inspect-sections {
+  display: grid;
+  gap: 1.25rem;
+}
+.inspect-section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.inspect-kind {
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.inspect-summary {
+  margin-top: 0.375rem;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.9375rem;
+}
+.inspect-fields {
+  margin-top: 0.875rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.inspect-field {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+}
+@media (max-width: 560px) {
+  .inspect-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}
+.inspect-field dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+.inspect-field dd {
+  overflow-wrap: anywhere;
+}
+.inspect-field dd code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+.inspect-reveal {
+  margin-left: 0.5rem;
+}
+.inspect-risk-headline {
+  margin-top: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.inspect-risk-headline.caution,
+.inspect-risk-headline.info {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.inspect-risk-headline.warning {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.inspect-findings {
+  margin-top: 0.875rem;
+  display: grid;
+  gap: 0.875rem;
+}
+.inspect-finding-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.inspect-finding-detail {
+  margin-top: 0.1875rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.inspect-disclaimer {
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+#inspect-contact-link {
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+}
+#inspect-contact-link a {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+/* Three view tabs must fit a phone: shrink padding, let tabs share width. */
+.view-tabs {
+  max-width: 100%;
+}
+@media (max-width: 560px) {
+  .view-tabs {
+    display: flex;
+    width: 100%;
+  }
+  .view-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 0.4375rem 0.375rem;
+    font-size: 0.875rem;
+  }
+}

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0 (2026-12-19)
+
+- Inspect tab (`#inspect`): drop, paste, or pick an image of a QR code and
+  get a local report in three parts: what it does (payload classified and
+  parsed into plain fields: URL, WiFi, contact, email, SMS, phone, geo,
+  calendar, payment), how it is built (payload size, QR version, grid,
+  quiet zone and contrast estimates), and whether to trust it (shortener
+  and redirector hosts, punycode, IP hosts, embedded credentials, plain
+  http, odd ports, brand impersonation patterns, open or WEP WiFi,
+  premium-rate number patterns, payment checksum). Decoded links are shown
+  defanged and are never clickable; there is no open-anyway button. The
+  report states plainly that QR codes carry no signature or sender and
+  cannot be certified legitimate. WiFi passwords are masked behind a
+  reveal toggle. Two fictional samples (shortened link, open WiFi) show
+  the report without a file. The image never leaves the tab.
+- Background quishing section now links to the Inspect tab.
+
+
 ## 0.1.1 (2026-12-18)
 
 - Background tab: a condensed, source-checked reference on QR code history,

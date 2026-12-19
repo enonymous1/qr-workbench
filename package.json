@@ -1,8 +1,8 @@
 {
   "name": "qr-workbench",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
-  "description": "Client-side QR code generator with exact payload preview and local decode verification. Nothing is uploaded, tracked, or shortened.",
+  "description": "Client-side QR code generator and inspector with exact payload preview and local decode verification. Nothing is uploaded, tracked, or shortened.",
   "type": "module",
   "scripts": {
     "dev": "vite",

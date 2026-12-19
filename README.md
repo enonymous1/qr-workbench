@@ -33,9 +33,17 @@ touch, and user agent per shot.
 | --- | --- |
 | ![WiFi form](screenshots/wifi-desktop-light.png) | ![Contrast warning](screenshots/contrast-desktop-dark.png) |
 
-| Background reference tab | Inspect tab report (sample) |
+| Inspect report, light (sample) | Inspect report, dark (sample) |
 | --- | --- |
-| ![Background tab](screenshots/background-desktop-light.png) | ![Inspect tab](screenshots/inspect-desktop-light.png) |
+| ![Inspect tab, light](screenshots/inspect-desktop-light.png) | ![Inspect tab, dark](screenshots/inspect-desktop-dark.png) |
+
+| Background reference, light | Background reference, dark |
+| --- | --- |
+| ![Background tab, light](screenshots/background-desktop-light.png) | ![Background tab, dark](screenshots/background-desktop-dark.png) |
+
+Inspect report on mobile, light (emulated, same sample):
+
+<img src="screenshots/inspect-mobile-light.png" alt="Inspect tab on mobile, light (emulated)" width="360">
 
 ## Features
 
@@ -84,8 +92,9 @@ touch, and user agent per shot.
 **Everything runs in your browser. There are no network calls, trackers,
 or analytics, and no user data ever leaves the page.** That includes WiFi
 passwords. The page ships a Content Security Policy with
-`connect-src 'none'` (plus `form-action`, `base-uri`, `object-src`, and
-`frame-src` locked down), so the browser itself blocks egress; guard
+`connect-src 'none'` (plus `form-action`, `base-uri`, `object-src`,
+`frame-src`, `worker-src`, `media-src`, and `manifest-src` all set to
+`'none'`), so the browser itself blocks egress; guard
 tests keep it that way. Fonts are the system stack and every library is
 bundled: no CDN assets, so the zero-external-calls claim holds offline
 too.
@@ -151,9 +160,8 @@ docs/workflows.md           # every workflow/action, vendor, link, usage
 
 - Vite 7 + TypeScript 5 (strict) + Tailwind CSS v4, vanilla ES modules,
   no framework.
-- `qrcode` for generation and `jsqr` for local decode verification and
-  inspection,
-  `lucide` for icons, all bundled with no CDN.
+- `qrcode` for generation, `jsqr` for local decode verification and
+  inspection, and `lucide` for icons, all bundled with no CDN.
 - `vitest` for unit tests, `playwright-core` for screenshot capture.
 
 ## Known limitations

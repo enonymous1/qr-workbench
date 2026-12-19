@@ -192,22 +192,45 @@ await capture({
   },
 });
 
+const showBackground = async (page) => {
+  await page.click('[data-view-tab="background"]');
+  await page.waitForFunction(
+    () =>
+      !document.getElementById('view-background')?.hidden &&
+      document.getElementById('view-generator')?.hidden &&
+      location.hash === '#background',
+    null,
+    { timeout: 10000 },
+  );
+};
+
+const showInspectSample = async (page) => {
+  await page.click('[data-view-tab="inspect"]');
+  await page.click('#inspect-sample-link');
+  await page.waitForFunction(
+    () =>
+      !document.getElementById('inspect-report')?.hidden &&
+      document.getElementById('inspect-kind')?.textContent?.includes('Web link') &&
+      document.getElementById('inspect-risk-headline')?.textContent?.includes('Warning'),
+    null,
+    { timeout: 10000 },
+  );
+};
+
 await capture({
   file: 'background-desktop-light.png',
   view: 'background tab',
   deviceName: 'Desktop Chrome',
   theme: 'light',
-  act: async (page) => {
-    await page.click('[data-view-tab="background"]');
-    await page.waitForFunction(
-      () =>
-        !document.getElementById('view-background')?.hidden &&
-        document.getElementById('view-generator')?.hidden &&
-        location.hash === '#background',
-      null,
-      { timeout: 10000 },
-    );
-  },
+  act: showBackground,
+});
+
+await capture({
+  file: 'background-desktop-dark.png',
+  view: 'background tab',
+  deviceName: 'Desktop Chrome',
+  theme: 'dark',
+  act: showBackground,
 });
 
 await capture({
@@ -215,18 +238,24 @@ await capture({
   view: 'inspect tab report',
   deviceName: 'Desktop Chrome',
   theme: 'light',
-  act: async (page) => {
-    await page.click('[data-view-tab="inspect"]');
-    await page.click('#inspect-sample-link');
-    await page.waitForFunction(
-      () =>
-        !document.getElementById('inspect-report')?.hidden &&
-        document.getElementById('inspect-kind')?.textContent?.includes('Web link') &&
-        document.getElementById('inspect-risk-headline')?.textContent?.includes('Warning'),
-      null,
-      { timeout: 10000 },
-    );
-  },
+  act: showInspectSample,
+});
+
+await capture({
+  file: 'inspect-desktop-dark.png',
+  view: 'inspect tab report',
+  deviceName: 'Desktop Chrome',
+  theme: 'dark',
+  act: showInspectSample,
+});
+
+await capture({
+  file: 'inspect-mobile-light.png',
+  view: 'inspect tab report',
+  deviceName: 'Pixel 7',
+  theme: 'light',
+  fullPage: true,
+  act: showInspectSample,
 });
 
 await browser.close();

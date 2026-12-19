@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (2026-12-19)
+
+- Docs and screenshot parity only, no behavior change: README gallery
+  gains the Inspect report in dark desktop and on mobile (Pixel 7
+  emulation) plus the Background tab in dark desktop, captured with the
+  same seeded fictional data; README Privacy section CSP directive list
+  now matches the page exactly.
+
 ## 0.2.0 (2026-12-19)
 
 - Inspect tab (`#inspect`): drop, paste, or pick an image of a QR code and

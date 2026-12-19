@@ -4,6 +4,7 @@
  * references content-hashed assets (the Vite equivalent of cache-busting
  * query strings, so returning browsers never run a stale module graph).
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -12,6 +13,11 @@ const root = join(__dirname, '..', '..');
 
 function readRepoFile(relative: string): string {
   return readFileSync(join(root, relative), 'utf8');
+}
+
+/** The CSP meta content attribute only, so comments cannot satisfy or trip the guard. */
+function cspContent(index: string): string {
+  return index.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)?.[1] ?? '';
 }
 
 function sourceFiles(dir: string): string[] {
@@ -40,8 +46,9 @@ describe('CSP guard', () => {
   });
 
   it('does not allow inline scripts', () => {
-    expect(index).toContain("script-src 'self'");
-    expect(index).not.toMatch(/script-src[^;"]*'unsafe-inline'/);
+    const csp = cspContent(index);
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
   });
 });
 
@@ -93,6 +100,7 @@ describe('copy guard', () => {
       'AGENTS.md',
       join('docs', 'workflows.md'),
       'CHANGELOG.md',
+      join('public', 'sitemap.xml'),
       ...sourceFiles(join(root, 'src')).map((f) => f.replace(`${root}/`, '')),
     ];
     for (const file of files) {
@@ -146,8 +154,14 @@ describe('background view guard', () => {
     expect(style).toMatch(/\.type-tabs \{[^}]*grid-template-columns: repeat\(3,/);
   });
 
-  it('version is consistent across package, footer, and changelog', () => {
+  it('version is consistent across package, lockfile, footer, and changelog', () => {
     const pkg = JSON.parse(readRepoFile('package.json')) as { version: string };
+    const lock = JSON.parse(readRepoFile('package-lock.json')) as {
+      version: string;
+      packages: Record<string, { version: string }>;
+    };
+    expect(lock.version).toBe(pkg.version);
+    expect(lock.packages[''].version).toBe(pkg.version);
     expect(index).toContain(`QR Workbench v${pkg.version}`);
     expect(readRepoFile('CHANGELOG.md')).toContain(`## ${pkg.version}`);
   });
@@ -189,5 +203,98 @@ describe('inspect view guard', () => {
 
   it('background quishing section links to the Inspect tab', () => {
     expect(index).toContain('<a href="#inspect">Inspect tab</a>');
+  });
+});
+
+describe('SEO guard', () => {
+  const index = readRepoFile('index.html');
+  const canonical = 'https://enonymous1.github.io/qr-workbench/';
+  const ogImage = 'https://enonymous1.github.io/qr-workbench/og-image.png';
+
+  it('ships canonical, Open Graph, and Twitter card meta with absolute URLs', () => {
+    expect(index).toContain(`<link rel="canonical" href="${canonical}" />`);
+    for (const tag of [
+      '<meta property="og:type" content="website" />',
+      '<meta property="og:site_name" content="QR Workbench" />',
+      `<meta property="og:url" content="${canonical}" />`,
+      `<meta property="og:image" content="${ogImage}" />`,
+      '<meta property="og:image:width" content="1200" />',
+      '<meta property="og:image:height" content="630" />',
+      '<meta name="twitter:card" content="summary_large_image" />',
+      `<meta name="twitter:image" content="${ogImage}" />`,
+    ]) {
+      expect(index).toContain(tag);
+    }
+    // Title and description are shared across the plain, OG, and Twitter tags.
+    const title = index.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
+    expect(title.length).toBeGreaterThan(0);
+    expect(index).toContain(`<meta property="og:title" content="${title}" />`);
+    expect(index).toContain(`<meta name="twitter:title" content="${title}" />`);
+    const description = index.match(/name="description"\s+content="([^"]+)"/)?.[1] ?? '';
+    expect(description.length).toBeGreaterThan(0);
+    expect(index).toContain(`property="og:description"\n      content="${description}"`);
+    expect(index).toContain(`name="twitter:description"\n      content="${description}"`);
+    expect(index).toContain('property="og:image:alt"');
+    expect(index).toContain('name="twitter:image:alt"');
+  });
+
+  it('ships light and dark theme-color matching the page backgrounds', () => {
+    expect(index).toContain(
+      '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />',
+    );
+    expect(index).toContain(
+      '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0a09" />',
+    );
+    const style = readRepoFile(join('src', 'style.css'));
+    expect(style).toContain('--bg: #fafaf9');
+    expect(style).toContain('--bg: #0c0a09');
+  });
+
+  it('og-image.png is a real 1200x630 PNG in public/, and in dist/ when built', () => {
+    const source = join(root, 'public', 'og-image.png');
+    expect(existsSync(source)).toBe(true);
+    const png = readFileSync(source);
+    // PNG signature, then IHDR width/height as big-endian uint32 at 16/20.
+    expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect(png.readUInt32BE(16)).toBe(1200);
+    expect(png.readUInt32BE(20)).toBe(630);
+    const distCopy = join(root, 'dist', 'og-image.png');
+    if (existsSync(join(root, 'dist', 'index.html'))) {
+      expect(existsSync(distCopy)).toBe(true);
+      expect(readFileSync(distCopy).equals(png)).toBe(true);
+    }
+  });
+
+  it('sitemap lists only the root URL, with no hash fragments', () => {
+    const sitemap = readRepoFile(join('public', 'sitemap.xml'));
+    const locs = sitemap.match(/<loc>([^<]+)<\/loc>/g) ?? [];
+    expect(locs).toEqual([`<loc>${canonical}</loc>`]);
+    expect(sitemap).not.toContain('#');
+    if (existsSync(join(root, 'dist', 'index.html'))) {
+      expect(existsSync(join(root, 'dist', 'sitemap.xml'))).toBe(true);
+    }
+  });
+
+  it('JSON-LD parses as a free WebApplication by Justin Lyons', () => {
+    const block = index.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] ?? '';
+    expect(block.length).toBeGreaterThan(0);
+    const data = JSON.parse(block) as Record<string, unknown>;
+    expect(data['@context']).toBe('https://schema.org');
+    expect(data['@type']).toBe('WebApplication');
+    expect(data.name).toBe('QR Workbench');
+    expect(data.url).toBe(canonical);
+    expect(data.image).toBe(ogImage);
+    expect(data.applicationCategory).toBe('UtilitiesApplication');
+    expect(data.operatingSystem).toBe('Web browser');
+    expect(data.offers).toMatchObject({ '@type': 'Offer', price: '0' });
+    expect(data.author).toMatchObject({ '@type': 'Person', name: 'Justin Lyons' });
+  });
+
+  it('CSP allowlists the exact JSON-LD block by hash, never unsafe-inline', () => {
+    const block = index.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] ?? '';
+    const hash = createHash('sha256').update(block, 'utf8').digest('base64');
+    const csp = cspContent(index);
+    expect(csp).toContain(`script-src 'self' 'sha256-${hash}'`);
+    expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
   });
 });

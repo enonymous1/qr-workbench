@@ -94,8 +94,10 @@ or analytics, and no user data ever leaves the page.** That includes WiFi
 passwords. The page ships a Content Security Policy with
 `connect-src 'none'` (plus `form-action`, `base-uri`, `object-src`,
 `frame-src`, `worker-src`, `media-src`, and `manifest-src` all set to
-`'none'`), so the browser itself blocks egress; guard
-tests keep it that way. Fonts are the system stack and every library is
+`'none'`, and `script-src 'self'` with one sha256 hash allowlisting the
+JSON-LD structured-data block, which is data rather than executed code),
+so the browser itself blocks egress; guard tests keep it that way and
+recompute the hash. Fonts are the system stack and every library is
 bundled: no CDN assets, so the zero-external-calls claim holds offline
 too.
 
@@ -140,7 +142,8 @@ browsers; a guard test asserts the built page references hashed assets.
 ## Project structure
 
 ```
-index.html                  # page shell, CSP meta, forms, preview, Inspect, Background
+index.html                  # page shell, CSP meta, SEO meta, forms, preview, Inspect, Background
+public/                     # og-image.png social card + sitemap.xml, copied to dist/ as-is
 src/
   main.ts                   # UI wiring, theme, rendering, verify, inspect, downloads
   style.css                 # Tailwind v4 + amber/stone theme tokens

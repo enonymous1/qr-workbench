@@ -4,16 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0a09" />
     <!--
       Content Security Policy: this page makes no network requests after load.
       connect-src 'none' blocks fetch/XHR/WebSocket/beacon egress entirely;
       the remaining directives close the other exfiltration paths a static
       page could abuse. Inline styles are allowed for the capacity meter and
-      color swatches; inline scripts are not.
+      color swatches; inline scripts are not. The one sha256 hash in
+      script-src allowlists the JSON-LD structured-data block below, which
+      is data rather than executed code; a guard test keeps the hash in sync.
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'"
+      content="default-src 'none'; script-src 'self' 'sha256-sZ/73NxbOgMWRLIWM379J5JqDoz6YMzSNtdtDMDmQIM='; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'"
     />
     <link
       rel="icon"
@@ -23,6 +27,41 @@
       name="description"
       content="QR Workbench: a client-side QR code generator and inspector with exact payload preview and local decode verification. No uploads, no tracking, no expiring codes."
     />
+    <link rel="canonical" href="https://enonymous1.github.io/qr-workbench/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="QR Workbench" />
+    <meta property="og:title" content="QR Workbench: Client-Side QR Code Generator and Inspector" />
+    <meta
+      property="og:description"
+      content="QR Workbench: a client-side QR code generator and inspector with exact payload preview and local decode verification. No uploads, no tracking, no expiring codes."
+    />
+    <meta property="og:url" content="https://enonymous1.github.io/qr-workbench/" />
+    <meta property="og:image" content="https://enonymous1.github.io/qr-workbench/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="QR Workbench: client-side QR code generator and inspector, with a QR preview panel showing the exact payload and a passed local verify check."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QR Workbench: Client-Side QR Code Generator and Inspector" />
+    <meta
+      name="twitter:description"
+      content="QR Workbench: a client-side QR code generator and inspector with exact payload preview and local decode verification. No uploads, no tracking, no expiring codes."
+    />
+    <meta name="twitter:image" content="https://enonymous1.github.io/qr-workbench/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="QR Workbench: client-side QR code generator and inspector, with a QR preview panel showing the exact payload and a passed local verify check."
+    />
+    <!--
+      Structured data for search engines. The block is data, not executed
+      code, but some browsers still apply script-src to it, so the CSP
+      above allowlists this exact block by its sha256 hash instead of
+      weakening script-src with 'unsafe-inline'. A guard test recomputes
+      the hash; edit the JSON and the hash together.
+    -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Workbench","url":"https://enonymous1.github.io/qr-workbench/","description":"A client-side QR code generator and inspector with exact payload preview and local decode verification. No uploads, no tracking, no expiring codes.","image":"https://enonymous1.github.io/qr-workbench/og-image.png","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Justin Lyons"}}</script>
     <title>QR Workbench: Client-Side QR Code Generator and Inspector</title>
   </head>
   <body>
@@ -663,7 +702,7 @@
 
       <footer class="site-footer">
         <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-4">
-          <span>QR Workbench v0.2.1 · MIT licensed · No data leaves your browser</span>
+          <span>QR Workbench v0.2.2 · MIT licensed · No data leaves your browser</span>
           <span class="ml-auto flex flex-wrap gap-x-4">
             <a href="#inspect">Inspect</a>
             <a href="#background">Background</a>

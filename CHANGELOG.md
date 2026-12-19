@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.2 (2026-12-19)
+
+- Discoverability only, no behavior change: canonical link, Open Graph
+  and Twitter card meta, a 1200x630 `og-image.png` social card derived
+  from the desktop dark screenshot (shipped from `public/` at a stable
+  URL), light and dark `theme-color` meta matching the page backgrounds,
+  and a `sitemap.xml` listing the root URL only (the hash tabs are not
+  separate URLs). JSON-LD `WebApplication` structured data ships with
+  its exact block allowlisted in the CSP by sha256 hash, so `script-src`
+  stays `'self'` with no `'unsafe-inline'`; a guard test recomputes the
+  hash and parses the JSON. No robots meta: index and follow are the
+  default, so it would add nothing.
+
 ## 0.2.1 (2026-12-19)
 
 - Docs and screenshot parity only, no behavior change: README gallery

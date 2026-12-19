@@ -244,15 +244,37 @@ body {
   line-height: 1.6;
 }
 
+/* Desktop: form and info cards stack in the left column beside the taller
+   preview panel, so the columns end at similar heights instead of leaving
+   a large empty block under the form. Mobile keeps form, preview, info
+   order so the code is never pushed below the explainer cards. */
 .tool-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "form preview"
+    "info preview";
   gap: 1.25rem;
   align-items: start;
+}
+.panel-form {
+  grid-area: form;
+}
+.panel-preview {
+  grid-area: preview;
+  position: sticky;
+  top: 5rem;
 }
 @media (max-width: 860px) {
   .tool-grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "form"
+      "preview"
+      "info";
+  }
+  .panel-preview {
+    position: static;
   }
 }
 
@@ -265,16 +287,17 @@ body {
 }
 
 .type-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.375rem;
   margin-bottom: 1.25rem;
 }
 .type-tab {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.375rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-2);
@@ -389,7 +412,9 @@ textarea.field {
 }
 
 /* Preview: the canvas carries its own chosen background so the code stays
-   scannable in both themes; the checkerboard frame is just a mat. */
+   scannable in both themes, on a plain solid mat. No checkerboard: that
+   implies transparency, and the download has a solid background. What the
+   preview shows is exactly what downloads. */
 .preview-wrap {
   position: relative;
   display: grid;
@@ -397,8 +422,7 @@ textarea.field {
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background:
-    repeating-conic-gradient(var(--surface-2) 0% 25%, var(--surface) 0% 50%) 0 0 / 16px 16px;
+  background: var(--surface-2);
 }
 #qr-canvas {
   /* !important: the qrcode library sets inline width/height styles on the
@@ -609,15 +633,10 @@ textarea.field {
 }
 
 .info-grid {
+  grid-area: info;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
-  margin-top: 1.25rem;
-}
-@media (max-width: 860px) {
-  .info-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 .info-card {
   border: 1px solid var(--border);
@@ -658,4 +677,126 @@ textarea.field {
 }
 .site-footer a:hover {
   text-decoration: underline;
+}
+
+/* Site section tabs: Generator | Background, hash-routed. */
+.view-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.4375rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.view-tab:hover {
+  color: var(--text);
+}
+.view-tab[aria-selected="true"] {
+  background: var(--gradient);
+  color: var(--on-gradient);
+}
+
+/* Background reference article. */
+.background-article {
+  max-width: 52rem;
+  line-height: 1.65;
+}
+.background-article h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+/* Heading receives programmatic focus on view switch (tabindex -1, not in
+   the tab order) so screen readers land on it; no visible outline needed. */
+.background-article h2:focus {
+  outline: none;
+}
+.background-article h3 {
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.background-article p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+.background-article p strong {
+  color: var(--text);
+}
+.background-lede {
+  font-size: 1.0625rem;
+}
+.background-article ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+  color: var(--muted);
+}
+.background-article li {
+  margin-top: 0.375rem;
+}
+.background-article a {
+  color: var(--accent-strong);
+  font-weight: 500;
+}
+.table-scroll {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.background-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.background-article th,
+.background-article td {
+  padding: 0.5625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.background-article thead th {
+  background: var(--surface-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.background-article tbody tr:last-child td {
+  border-bottom: none;
+}
+.background-article td {
+  color: var(--muted);
+}
+.background-article td:first-child {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.source-list {
+  margin-top: 0.75rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.source-list li {
+  margin-top: 0.4375rem;
 }

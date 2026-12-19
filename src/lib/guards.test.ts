@@ -92,6 +92,7 @@ describe('copy guard', () => {
       'README.md',
       'AGENTS.md',
       join('docs', 'workflows.md'),
+      'CHANGELOG.md',
       ...sourceFiles(join(root, 'src')).map((f) => f.replace(`${root}/`, '')),
     ];
     for (const file of files) {
@@ -115,5 +116,39 @@ describe('cache-busting guard', () => {
     expect(html).toMatch(/assets\/[A-Za-z0-9_-]+-[A-Za-z0-9_-]{8,}\.css/);
     // No unhashed entry references that could serve a stale module graph.
     expect(html).not.toContain('/src/main.ts');
+  });
+});
+
+describe('background view guard', () => {
+  const index = readRepoFile('index.html');
+  const main = readRepoFile(join('src', 'main.ts'));
+  const style = readRepoFile(join('src', 'style.css'));
+
+  it('ships Generator and Background tabs with hash routing', () => {
+    expect(index).toContain('data-view-tab="generator"');
+    expect(index).toContain('data-view-tab="background"');
+    expect(index).toContain('id="view-background"');
+    expect(main).toContain("'#background'");
+    expect(main).toContain('hashchange');
+  });
+
+  it('background sources are curated primary links, at least 15', () => {
+    const sources = index.match(/class="source-list"[\s\S]*?<\/ol>/)?.[0] ?? '';
+    const links = sources.match(/href="https:\/\/[^"]+"/g) ?? [];
+    expect(links.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('preview mat is solid, never a transparency checkerboard', () => {
+    expect(style).not.toContain('repeating-conic-gradient');
+  });
+
+  it('type pills use a 3-column grid so none wraps alone', () => {
+    expect(style).toMatch(/\.type-tabs \{[^}]*grid-template-columns: repeat\(3,/);
+  });
+
+  it('version is consistent across package, footer, and changelog', () => {
+    const pkg = JSON.parse(readRepoFile('package.json')) as { version: string };
+    expect(index).toContain(`QR Workbench v${pkg.version}`);
+    expect(readRepoFile('CHANGELOG.md')).toContain(`## ${pkg.version}`);
   });
 });

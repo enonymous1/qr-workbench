@@ -31,6 +31,10 @@ touch, and user agent per shot.
 | --- | --- |
 | ![WiFi form](screenshots/wifi-desktop-light.png) | ![Contrast warning](screenshots/contrast-desktop-dark.png) |
 
+| Background reference tab |
+| --- |
+| ![Background tab](screenshots/background-desktop-light.png) |
+
 ## Features
 
 - **Six structured types:** URL/text, WiFi (SSID, password, WPA/WEP/open,
@@ -57,6 +61,10 @@ touch, and user agent per shot.
 - **Light/Dark/Auto theme** following the OS by default, one amber
   palette, themed scrollbars. The QR preview always renders on its chosen
   background so it stays scannable in either theme.
+- **Background tab** (`#background`): a condensed, source-checked reference
+  on QR history, how the symbology works, static vs dynamic codes, global
+  usage (payments, GS1 Sunrise 2027, EU battery passport), quishing
+  defenses, and alternatives, with primary sources linked.
 
 ## Privacy
 
@@ -110,7 +118,7 @@ browsers; a guard test asserts the built page references hashed assets.
 ## Project structure
 
 ```
-index.html                  # page shell, CSP meta, forms, preview panel
+index.html                  # page shell, CSP meta, forms, preview, Background tab
 src/
   main.ts                   # UI wiring, theme, rendering, verify, downloads
   style.css                 # Tailwind v4 + amber/stone theme tokens

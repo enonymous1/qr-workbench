@@ -192,6 +192,24 @@ await capture({
   },
 });
 
+await capture({
+  file: 'background-desktop-light.png',
+  view: 'background tab',
+  deviceName: 'Desktop Chrome',
+  theme: 'light',
+  act: async (page) => {
+    await page.click('[data-view-tab="background"]');
+    await page.waitForFunction(
+      () =>
+        !document.getElementById('view-background')?.hidden &&
+        document.getElementById('view-generator')?.hidden &&
+        location.hash === '#background',
+      null,
+      { timeout: 10000 },
+    );
+  },
+});
+
 await browser.close();
 server.close();
 

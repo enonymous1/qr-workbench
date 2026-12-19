@@ -30,6 +30,9 @@ Always:
 - Enforce the quiet zone minimum of 4 modules and the contrast guard
   (block below 3.0:1 and inverted light-on-dark) in code, not just copy.
 - Seed/demo values stay fictional (example.com, 555 numbers).
+- Background tab claims stay source-checked: dated figures carry their
+  date, new claims need a primary source in the Sources list, and anything
+  unsourceable gets dropped rather than published.
 
 Ask first:
 - Adding a dependency, a new QR type, or any feature that stores user

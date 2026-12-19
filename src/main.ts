@@ -8,6 +8,7 @@
  */
 import './style.css';
 import {
+  BookOpen,
   Check,
   CircleCheck,
   ContactRound,
@@ -46,6 +47,7 @@ import { ECC_GUIDANCE, capacityReport, moduleCountForVersion, type EccLevel } fr
 import { assessContrast, parseHexColor } from './lib/contrast';
 
 const ICONS = {
+  BookOpen,
   Check,
   CircleCheck,
   ContactRound,
@@ -395,6 +397,54 @@ function render(): void {
   downloadSvg.disabled = downloadsBlocked;
 }
 
+
+/* ------------------------------------------------------------ view tabs */
+
+type SiteView = 'generator' | 'background';
+
+function viewFromHash(): SiteView {
+  return window.location.hash === '#background' ? 'background' : 'generator';
+}
+
+function showView(view: SiteView, focusHeading: boolean): void {
+  $('view-generator').hidden = view !== 'generator';
+  $('view-background').hidden = view !== 'background';
+  document.querySelectorAll<HTMLButtonElement>('.view-tab').forEach((tab) => {
+    tab.setAttribute('aria-selected', String(tab.dataset.viewTab === view));
+  });
+  document.title =
+    view === 'background'
+      ? 'Background: QR Code History and Usage | QR Workbench'
+      : 'QR Workbench: Client-Side QR Code Generator';
+  if (focusHeading) {
+    if (view === 'background') {
+      $('background-heading').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+}
+
+function initViewTabs(): void {
+  document.querySelectorAll<HTMLButtonElement>('.view-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const view = tab.dataset.viewTab as SiteView;
+      const targetHash = view === 'background' ? '#background' : '#generator';
+      if (window.location.hash === targetHash) {
+        showView(view, true);
+      } else {
+        // Setting the hash pushes a history entry, so Back returns to the
+        // previous view; the hashchange handler does the showing.
+        window.location.hash = targetHash;
+      }
+    });
+  });
+  window.addEventListener('hashchange', () => showView(viewFromHash(), true));
+  // Initial load honors a deep link (#background) without stealing focus.
+  showView(viewFromHash(), false);
+}
+
 /* -------------------------------------------------------------- downloads */
 
 function triggerDownload(blob: Blob, filename: string): void {
@@ -466,6 +516,7 @@ function syncColorPair(pickerId: string, hexId: string, source: 'picker' | 'hex'
 function init(): void {
   createIcons({ icons: ICONS });
   initThemeMenu();
+  initViewTabs();
 
   document.querySelectorAll<HTMLButtonElement>('.type-tab').forEach((tab) => {
     tab.addEventListener('click', () => selectType(tab.dataset.qrType as QrType));

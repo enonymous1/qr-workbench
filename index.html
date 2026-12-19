@@ -86,6 +86,16 @@
       </header>
 
       <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+        <div class="view-tabs" role="tablist" aria-label="Site sections">
+          <button type="button" role="tab" id="tab-generator" class="view-tab" data-view-tab="generator" aria-selected="true" aria-controls="view-generator">
+            <i data-lucide="qr-code" class="h-4 w-4" aria-hidden="true"></i>Generator
+          </button>
+          <button type="button" role="tab" id="tab-background" class="view-tab" data-view-tab="background" aria-selected="false" aria-controls="view-background">
+            <i data-lucide="book-open" class="h-4 w-4" aria-hidden="true"></i>Background
+          </button>
+        </div>
+
+        <div id="view-generator" role="tabpanel" aria-labelledby="tab-generator">
         <p class="intro">
           Make QR codes that never expire. Everything runs in your browser: nothing is uploaded,
           tracked, or shortened, and you see the exact text encoded in the code before you
@@ -95,7 +105,7 @@
 
         <div class="tool-grid">
           <!-- Left: type picker and forms -->
-          <section class="panel" aria-label="QR code content">
+          <section class="panel panel-form" aria-label="QR code content">
             <div class="type-tabs" role="tablist" aria-label="QR code type">
               <button type="button" role="tab" class="type-tab" data-qr-type="url" aria-selected="true">
                 <i data-lucide="link" class="h-4 w-4" aria-hidden="true"></i>URL / Text
@@ -210,7 +220,7 @@
           </section>
 
           <!-- Right: preview and output controls -->
-          <section class="panel" aria-label="QR code preview and download">
+          <section class="panel panel-preview" aria-label="QR code preview and download">
             <div class="preview-wrap">
               <canvas id="qr-canvas" width="1024" height="1024" aria-label="QR code preview"></canvas>
               <p id="preview-error" class="preview-error" hidden></p>
@@ -289,8 +299,6 @@
               </button>
             </div>
           </section>
-        </div>
-
         <section class="info-grid" aria-label="How it works">
           <article class="info-card">
             <h2><i data-lucide="scan-line" class="h-4 w-4" aria-hidden="true"></i>Static, never expires</h2>
@@ -320,12 +328,267 @@
             </p>
           </article>
         </section>
+        </div>
+        </div>
+        <section id="view-background" role="tabpanel" aria-labelledby="tab-background" hidden>
+          <article class="background-article">
+            <h2 id="background-heading" tabindex="-1">QR codes: history, how they work, and where they are used</h2>
+            <p class="background-lede">
+              A condensed, source-checked reference. The figures below were verified against
+              primary sources in December 2026; anything that could not be sourced was left out.
+              Full citations are at the end.
+            </p>
+
+            <h3>History: from auto parts to everywhere</h3>
+            <p>
+              The QR code was announced in 1994 by DENSO (the division that later became DENSO
+              WAVE in 2001), where engineer Masahiro Hara led a two-person team building a code
+              for automotive assembly lines. Linear barcodes held too little data, had to be
+              scanned one at a time at the right angle, and failed when labels got oily. Workers
+              were scanning 8 to 10 barcodes on a single parts box. The replacement needed to
+              hold more (including Japanese kanji and kana), read from any angle, and read fast,
+              which is where the name Quick Response comes from.
+            </p>
+            <p>
+              The three square finder patterns in the corners are the key idea. Any line through
+              a finder center crosses dark and light bands in a 1:1:3:1:1 ratio, a proportion
+              the team found by scanning newspapers, magazines, flyers, and cardboard to find
+              the pattern least likely to occur by accident in print. That ratio lets a scanner
+              locate the code and work out its orientation almost instantly, at any rotation.
+            </p>
+            <p>
+              QR codes are often called public domain, which is not quite right. DENSO WAVE kept
+              its patents but declared it would not exercise them against codes that follow the
+              JIS or ISO standard, so standard codes can be made and used freely, including
+              commercially, with no licence or fee. Non-standard deviations are a different
+              matter. The words "QR Code" remain a registered trademark of DENSO WAVE. That open
+              licensing choice, more than any single technical feature, is why the format spread.
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Date</th><th>Milestone</th></tr></thead>
+                <tbody>
+                  <tr><td>1994</td><td>DENSO announces the QR code for automotive parts tracking and electronic kanban.</td></tr>
+                  <tr><td>Oct 1997</td><td>AIM International standard (ISS - QR Code), the first recognition outside DENSO.</td></tr>
+                  <tr><td>Jan 1999</td><td>Japanese Industrial Standard JIS X 0510.</td></tr>
+                  <tr><td>Jun 2000</td><td>ISO/IEC 18004 makes it an international standard.</td></tr>
+                  <tr><td>Aug 2002</td><td>Sharp J-SH09 on Japan's J-Phone network, the first phone with a built-in QR reader.</td></tr>
+                  <tr><td>2011 onward</td><td>Alipay and WeChat Pay build QR payments in China, skipping card terminals.</td></tr>
+                  <tr><td>Jul 2017</td><td>EMVCo publishes its QR payment specifications (merchant-presented and consumer-presented).</td></tr>
+                  <tr><td>Sep 2017</td><td>Apple iOS 11 adds native QR scanning to the iPhone camera; Android follows via Google Lens.</td></tr>
+                  <tr><td>2020 to 2021</td><td>COVID-19 contactless menus, check-ins, and certificates make scanning a habit in the West.</td></tr>
+                  <tr><td>Aug 2024</td><td>ISO/IEC 18004:2024, the current fourth edition of the symbology standard.</td></tr>
+                  <tr><td>18 Feb 2027</td><td>EU battery passport becomes mandatory for EV, light-transport, and larger industrial batteries, reached by QR code.</td></tr>
+                  <tr><td>End of 2027</td><td>GS1 Sunrise 2027 target: retail checkouts able to read 2D barcodes alongside linear ones.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Adoption came in waves. Japan took to camera-phone scanning early. China leapfrogged
+              cards with QR payments. The West stalled for years because scanning needed a
+              separate app, then native camera support in 2017 removed the friction, and the
+              pandemic finished the job.
+            </p>
+
+            <h3>How a QR code works</h3>
+            <p>
+              A QR symbol is a grid of square modules. Three finder patterns mark the corners,
+              timing patterns (alternating modules between the finders) establish the grid pitch,
+              and alignment patterns (from Version 2 up) help correct for tilt and curved
+              surfaces. Format information near the finders records the error-correction level
+              and mask pattern, unmasked so it can be read first. A blank quiet zone at least
+              four modules wide must surround the symbol; cropping it is a common cause of scan
+              failure, which is why this tool will not let you shrink it.
+            </p>
+            <p>
+              There are 40 versions, from Version 1 at 21 x 21 modules to Version 40 at
+              177 x 177, growing by four modules per side. Bigger versions hold more data but
+              print denser, so a long payload squeezed into a small square scans poorly. Shorter
+              payloads make physically larger modules and more reliable scans.
+            </p>
+            <p>Encoders pack data in four modes, and can switch modes mid-payload to save bits:</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Mode</th><th>Characters</th><th>Packing</th><th>Max at Version 40, level L</th></tr></thead>
+                <tbody>
+                  <tr><td>Numeric</td><td>Digits 0 to 9</td><td>10 bits per 3 digits</td><td>7,089 digits</td></tr>
+                  <tr><td>Alphanumeric</td><td>0 to 9, A to Z, space, $ % * + - . / :</td><td>11 bits per 2 characters</td><td>4,296 characters</td></tr>
+                  <tr><td>Byte</td><td>8-bit bytes, including UTF-8 text</td><td>8 bits per byte</td><td>2,953 bytes</td></tr>
+                  <tr><td>Kanji</td><td>Shift JIS double-byte set</td><td>13 bits per character</td><td>1,817 characters</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Most URLs and text use byte mode. Reed-Solomon error correction (the same family
+              used on CDs and deep-space links) adds redundancy so damaged codes still decode:
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Level</th><th>Codewords restorable</th><th>Fits</th></tr></thead>
+                <tbody>
+                  <tr><td>L (Low)</td><td>About 7%</td><td>Clean screens, maximum data</td></tr>
+                  <tr><td>M (Medium)</td><td>About 15%</td><td>General print, the usual default</td></tr>
+                  <tr><td>Q (Quartile)</td><td>About 25%</td><td>Dirty or handled surfaces</td></tr>
+                  <tr><td>H (High)</td><td>About 30%</td><td>Harsh conditions, or a small centered logo</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              The percentages are about codewords, not visible area: covering a finder pattern
+              defeats decoding far sooner than covering the same area of data modules. Before a
+              symbol is finalized, the encoder tries eight mask patterns over the data area and
+              keeps the one with the lowest penalty score, avoiding big uniform blocks and
+              patterns that look like extra finders. Decoding reverses the pipeline: binarize the
+              image, find the finder ratio, unwarp perspective, read the format bits, unmask,
+              then repair errors and parse the bitstream.
+            </p>
+            <p>
+              The family also includes Micro QR (one finder, tiny, too small for URLs), rMQR
+              (rectangular, for narrow labels, standardized as ISO/IEC 23941:2022), and DENSO
+              WAVE proprietary variants such as SQRC (part of the payload encrypted) and FrameQR
+              (a graphic canvas inside the code). Phone cameras reliably read the standard
+              square Model 2 code; the specialty formats generally need compatible scanners.
+            </p>
+
+            <h3>Static vs dynamic codes</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th></th><th>Static (this tool)</th><th>Dynamic (redirect service)</th></tr></thead>
+                <tbody>
+                  <tr><td>What is encoded</td><td>The final payload itself</td><td>A short URL on the provider's domain</td></tr>
+                  <tr><td>Editing after print</td><td>Not possible; reprint instead</td><td>Destination can be changed</td></tr>
+                  <tr><td>Scan counting</td><td>None</td><td>Analytics from the redirect</td></tr>
+                  <tr><td>Cost and expiry</td><td>Free, never expires</td><td>Subscription; codes can break if the provider folds or paywalls</td></tr>
+                  <tr><td>Grid density</td><td>Long URLs make denser codes</td><td>Short redirect keeps codes sparse</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Neither is universally better. Dynamic codes earn their keep for campaigns that
+              need edits and counts. For a menu, a WiFi card, or a sign meant to last, a static
+              code removes a landlord from the loop. That trade is the whole point of QR
+              Workbench, and the payload preview exists so you can proofread before printing,
+              since a static code cannot be fixed afterward.
+            </p>
+            <p>
+              Artistic AI-stylized codes exist and can scan, because decoders sample module
+              centers, but there is no independent cross-device reliability benchmark, and
+              low-contrast blends fail inconsistently across apps and lighting. Keep them to
+              low-stakes marketing, never labels that must scan.
+            </p>
+
+            <h3>Global usage highlights</h3>
+            <p>
+              <strong>Payments.</strong> A printed QR square costs almost nothing and needs no
+              terminal, so it underpins national account-to-account payment rails. India's UPI
+              processed 25.47 billion transactions in October 2026 (NPCI data). Brazil's Pix,
+              run by Banco Central do Brasil, processed more than 7.8 billion transactions in
+              September 2026. EMVCo's royalty-free specifications, first published in July 2017,
+              define merchant-presented mode (the merchant shows a code, the customer scans) and
+              consumer-presented mode (the customer's wallet shows a code, the merchant scans),
+              which many national schemes build on.
+            </p>
+            <p>
+              <strong>Retail.</strong> GS1 Digital Link encodes a product's GTIN (plus optional
+              batch, serial, and expiry) inside a web URI, so one code serves the checkout, the
+              shopper's phone, and logistics. Sunrise 2027 is the industry goal that retail
+              point-of-sale systems be capable of reading 2D barcodes by the end of 2027. It is
+              a readiness target, not a switch-off: linear UPC and EAN barcodes stay on pack
+              alongside 2D codes during the transition.
+            </p>
+            <p>
+              <strong>Regulation.</strong> Under EU Regulation 2023/1542, from 18 February 2027
+              electric-vehicle batteries, light-means-of-transport batteries (e-bikes and
+              e-scooters), and industrial batteries over 2 kWh placed on the EU market must carry
+              a digital battery passport reached through a QR code, and batteries generally must
+              be QR-marked. The European Commission's DPP registry became operational on
+              20 July 2026. It is the first mandatory digital product passport, with other
+              product groups expected to follow under the Ecodesign Regulation.
+            </p>
+
+            <h3>Security: quishing and practical defenses</h3>
+            <p>
+              A QR code hides its destination until scanned. Masahiro Hara has said that if he
+              reinvented the format, he would add issuer authentication so people could verify
+              who made a code. Attackers exploit the opacity through quishing (QR phishing):
+              stickers pasted over genuine codes on parking meters and menus, codes in emails
+              that move victims from a filtered work computer to an unfiltered personal phone,
+              and unsolicited parcels with a code to scan for sender details. The FBI warned
+              about tampered codes in January 2022 and about unsolicited-package codes in 2025;
+              the FTC warned about parking-meter stickers in September 2026. Neither agency
+              publishes a QR-only loss total, so growth figures in circulation come from vendor
+              telemetry and should be read that way.
+            </p>
+            <ul>
+              <li>Inspect physical codes for raised edges or a sticker over print before scanning.</li>
+              <li>Use the phone's built-in camera and read the URL preview; check for misspellings and switched letters.</li>
+              <li>Do not log in or pay through an unexpected code. Open the official app or type the address yourself.</li>
+              <li>Skip third-party scanner apps; the native camera already does this job.</li>
+              <li>If you entered credentials, change the password, turn on multi-factor authentication, and review statements. Report to the FTC or FBI IC3.</li>
+              <li>Publishing a code yourself? Print the plain-text URL beside it so people can cross-check, and protect fixtures where practical.</li>
+            </ul>
+
+            <h3>QR codes vs the alternatives</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Carrier</th><th>Strengths</th><th>Where it wins</th></tr></thead>
+                <tbody>
+                  <tr><td>QR Code</td><td>Universal native phone decoding, any-angle reading, free to print</td><td>Payments, consumer links, menus, WiFi, product passports</td></tr>
+                  <tr><td>Data Matrix</td><td>Compact, small quiet zone, strong error correction</td><td>Small industrial parts, pharmaceuticals</td></tr>
+                  <tr><td>PDF417</td><td>Large capacity in a stacked rectangle</td><td>Driver licenses, boarding passes, shipping labels</td></tr>
+                  <tr><td>Aztec Code</td><td>No quiet zone needed, reads well small</td><td>Transport tickets</td></tr>
+                  <tr><td>NFC</td><td>Tap interaction, encrypted chips, no line of sight</td><td>Payments, access, tap-to-connect where hardware cost is fine</td></tr>
+                  <tr><td>UHF RFID</td><td>Bulk reads without line of sight, long range</td><td>Warehouse and retail inventory with dedicated readers</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              QR did not win by out-compacting the specialists. It won on universal phone
+              decoding plus an open licence. Deployments increasingly stack carriers: NFC tap
+              plus printed QR fallback on a table, RFID in the warehouse plus a consumer QR on
+              the pack.
+            </p>
+
+            <h3>Sources</h3>
+            <p>
+              Condensed from a longer research document and checked against these primary and
+              authoritative sources in December 2026. Payment figures are dated because they
+              move monthly.
+            </p>
+            <ol class="source-list">
+              <li><a href="https://www.denso.com/global/en/driven-base/career-life/qr-hara_2408/" target="_blank" rel="noopener noreferrer">DENSO, interview with Masahiro Hara on the QR code's origin</a></li>
+              <li><a href="https://www.denso.com/global/en/technology/qrcode/" target="_blank" rel="noopener noreferrer">DENSO, QR Code technology overview</a></li>
+              <li><a href="https://www.qrcode.com/en/about/standards.html" target="_blank" rel="noopener noreferrer">DENSO WAVE, QR Code standardization and outline specification</a></li>
+              <li><a href="https://www.qrcode.com/en/patent.html" target="_blank" rel="noopener noreferrer">DENSO WAVE, patents pertaining to the QR Code</a></li>
+              <li><a href="https://www.qrcode.com/en/about/version.html" target="_blank" rel="noopener noreferrer">DENSO WAVE, QR Code versions and capacity</a></li>
+              <li><a href="https://blog.ansi.org/ansi/iso-iec-18004-2024-qr-code-bar-code-symbology/" target="_blank" rel="noopener noreferrer">ANSI, ISO/IEC 18004:2024 QR code symbology</a></li>
+              <li><a href="https://www.theguardian.com/technology/2020/dec/11/qr-code-inventor-relish-its-role-in-tackling-covid" target="_blank" rel="noopener noreferrer">The Guardian, QR code inventor on its pandemic role (2020)</a></li>
+              <li><a href="https://www.emvco.com/emv-technologies/qr-codes/" target="_blank" rel="noopener noreferrer">EMVCo, EMV QR Code specifications</a></li>
+              <li><a href="https://inc42.com/buzz/upi-transactions-rise-5-8-mom-to-record-25-47-bn-in-october/" target="_blank" rel="noopener noreferrer">Inc42, UPI October 2026 volume from NPCI data</a></li>
+              <li><a href="https://www.trio.com.br/relatorios/pix-map-2026-09.pdf" target="_blank" rel="noopener noreferrer">Trio Pix Map, September 2026, from Banco Central do Brasil data (PDF)</a></li>
+              <li><a href="https://ref.gs1.org/sme-guidance/solution-provider-2d-readiness/" target="_blank" rel="noopener noreferrer">GS1, solution provider 2D readiness and Ambition 2027</a></li>
+              <li><a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/batteries_en" target="_blank" rel="noopener noreferrer">European Commission, Digital Product Passport for batteries</a></li>
+              <li><a href="https://www.fbi.gov/investigate/cyber/alerts/2025/unsolicited-packages-containing-qr-codes-used-to-initiate-fraud-schemes" target="_blank" rel="noopener noreferrer">FBI, unsolicited packages containing QR codes (2025)</a></li>
+              <li><a href="https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet" target="_blank" rel="noopener noreferrer">FTC, parking-meter QR code scams (September 2026)</a></li>
+              <li><a href="https://www.denso-wave.com/en/adcd/fundamental/2dcode/qrc/rmqr.html" target="_blank" rel="noopener noreferrer">DENSO WAVE, rMQR Code</a></li>
+              <li><a href="https://www.denso-wave.com/en/system/qr/product/sqrc.html" target="_blank" rel="noopener noreferrer">DENSO WAVE, SQRC</a></li>
+              <li><a href="https://www.denso-wave.com/en/system/qr/product/frame.html" target="_blank" rel="noopener noreferrer">DENSO WAVE, FrameQR</a></li>
+              <li><a href="https://patents.google.com/patent/JP2938338B2/en" target="_blank" rel="noopener noreferrer">Google Patents, JP2938338B2 two-dimensional code</a></li>
+            </ol>
+            <p>
+              QR Code is a registered trademark of DENSO WAVE INCORPORATED. This page is a
+              summary for general information, not legal or compliance advice.
+            </p>
+          </article>
+        </section>
+
       </main>
 
       <footer class="site-footer">
         <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-4">
-          <span>QR Workbench v0.1.0 · MIT licensed · No data leaves your browser</span>
+          <span>QR Workbench v0.1.1 · MIT licensed · No data leaves your browser</span>
           <span class="ml-auto flex flex-wrap gap-x-4">
+            <a href="#background">Background</a>
             <a href="https://enonymous1.github.io/vcard-workbench/" target="_blank" rel="noopener noreferrer">vCard Workbench</a>
             <a href="https://github.com/enonymous1/qr-workbench" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
           </span>
